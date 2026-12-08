@@ -841,9 +841,9 @@ The weights are this review's own, not the hackathon's.
 
 Three reads, all on the same rubric:
 
-- **Before**: this review's first read of `33d0b70`.
+- **Before**: this review's first read of `00b37b8`.
 - **Independent**: a second reviewer given only the repo, the live site and
-  the rubric, after the first docs pass (`12ff6d8`). It found nine factual
+  the rubric, after the first docs pass (`113fb1e`). It found nine factual
   errors and several overclaims, listed [below](#an-independent-read).
 - **After**: this review again, once those were fixed. It drops below the
   first pass's own estimate (9.4) because the independent read was right
