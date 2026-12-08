@@ -25,7 +25,7 @@ import { MovesPanel } from "./MovesPanel";
 
 const NOW = Date.UTC(2026, 11, 5, 14);
 
-/** The hero join before this change (app/_lib/home.ts at 57f7a17). */
+/** The hero join before this change (app/_lib/home.ts at 5b58e01). */
 function heroBefore(row: CalendarRow, markets: MarketRow[], info: Map<string, MarketInfo>) {
   const moved = movedMarkets(row, markets);
   const lines = movedMarkets(row, markets)

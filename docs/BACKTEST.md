@@ -142,7 +142,7 @@ Student-t(4) diffusion and release jumps fitted on 2026's releases, ×1.3 for
 touches (`TOUCH_JUMP_FACTOR`, below), with a floor. v2.0.0 (the same without
 the factor) is kept in the tables for comparison. Its inputs are the backtest's defaults: SOL and BTC at config vol, the
 other markets at realized 30-day vol. For comparison, the same script and
-dataset were run against **v1.0.0**, the engine before `798d01e` (Gaussian
+dataset were run against **v1.0.0**, the engine before `4fb8276` (Gaussian
 diffusion, the brief's jumps). Its quotes match the first committed
 `backtest-quotes.csv` byte for byte.
 

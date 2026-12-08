@@ -23,7 +23,7 @@ import { buildHub } from "./eventshub";
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 11, 5, 14);
 
-/** The pre-redesign join (app/_lib/eventshub.ts at 1d20f1a), without the crowd and account reads. */
+/** The pre-redesign join (app/_lib/eventshub.ts at 3b30f5f), without the crowd and account reads. */
 function hubBefore(rows: CalendarRow[], markets: MarketRow[], info: Map<string, MarketInfo>) {
   return rows.map((row) => {
     const moved = movedMarkets(row, markets);

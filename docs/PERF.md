@@ -264,7 +264,7 @@ Settings:
 - Bytes are as transferred, gzip.
 - Server time is the median of five warm fetches.
 
-"Before" is `origin/main` at `44504cf` (Geist, no shell). It was built and started next to the redesign on the same laptop, on Dec 3 2026.
+"Before" is `origin/main` at `c0ee0bf` (Geist, no shell). It was built and started next to the redesign on the same laptop, on Dec 3 2026.
 
 | Route | HTML gz | Client JS | CSS | Fonts | LCP |
 |---|---|---|---|---|---|
@@ -322,7 +322,7 @@ New routes, after only:
 - LCP is the median of three cold loads, on a 390×844 phone with about 1.6 Mbps down, 150 ms latency and a 4× CPU throttle.
 - Server time is the median of five warm fetches.
 
-"Before" is `origin/main` at `d798ded` (the Instrument redesign), extracted with `git archive`, built, and served next to this build on the same laptop on Dec 4 2026. Neither build had a `.env`: both used live public data with no keys.
+"Before" is `origin/main` at `584de4f` (the Instrument redesign), extracted with `git archive`, built, and served next to this build on the same laptop on Dec 4 2026. Neither build had a `.env`: both used live public data with no keys.
 
 | Route | HTML gz | Client JS | CSS | Fonts | LCP |
 |---|---|---|---|---|---|
@@ -626,7 +626,7 @@ All of these are pure, so network time dominates. The calendar query is cheap en
 
 ## Product structure (app/, five sections and the Today command center) — brace-product
 
-**How measured.** Same method as above: `node scripts/measure-ui.mjs` against `next build && next start`, a 390×844 phone at about 1.6 Mbps, 150 ms latency and a 4× CPU throttle, LCP the median of three cold loads. "Before" is `b047be8` (the Framer redesign), extracted with `git archive`, installed offline from the same pnpm store, built and served next to this build on the same laptop on Dec 4 2026. No `.env` on either: live public data, no keys. `/w/demo` and `/today` were run three times each; the table shows the middle run.
+**How measured.** Same method as above: `node scripts/measure-ui.mjs` against `next build && next start`, a 390×844 phone at about 1.6 Mbps, 150 ms latency and a 4× CPU throttle, LCP the median of three cold loads. "Before" is `abc8afb` (the Framer redesign), extracted with `git archive`, installed offline from the same pnpm store, built and served next to this build on the same laptop on Dec 4 2026. No `.env` on either: live public data, no keys. `/w/demo` and `/today` were run three times each; the table shows the middle run.
 
 | Route | HTML gz | Client JS | CSS | Fonts | LCP |
 |---|---|---|---|---|---|
@@ -667,7 +667,7 @@ Measured on a local production build (`next build && next start`, laptop, Dec 4 
 ### Route budget
 
 `/markets/SOL` was the trade entry before the terminal; it is the baseline.
-"First cut" is the terminal as it first shipped (734b0f2).
+"First cut" is the terminal as it first shipped (96fc666).
 
 | Route | HTML gz | Server p50 | Client JS (gz, all chunks after idle) | CSS | Fonts | LCP |
 |---|---|---|---|---|---|---|
@@ -721,7 +721,7 @@ The bench fails if any case's p50 passes 0.5 ms.
 
 Measured on a local production build (`next build && next start`, laptop, Dec 4 2026), no `.env`: live public data, no keys.
 - Route budget: `node scripts/measure-ui.mjs`. The rig is a 390×844 phone at about 1.6 Mbps, 150 ms latency and a 4× CPU throttle. LCP is the median of three cold loads.
-- "Before" is the Product structure table above (`e00cf70`). `/` replaced `/today` as the command center, and `/w/[address]` replaced `/w/demo`.
+- "Before" is the Product structure table above (`1974639`). `/` replaced `/today` as the command center, and `/w/[address]` replaced `/w/demo`.
 - Full-render times are `curl` total time on the same server. TTFB is the prerendered PPR shell, 1–3 ms on every route.
 
 ### Route budget
@@ -821,11 +821,11 @@ Before and after screens: [before/app-home-blank-space-desktop.jpg](screens/befo
 
 ## Landing copy pass (`/`) — brace-landing-copy
 
-The landing now carries "Brace landing page copy" in page order: a live line in the hero, two labelled live strips, event tables, step status, "Try it in 60 seconds", Why Solana, proof cards, "Built during the hackathon" and the notes. Same rig as above: local `next build && next start`, `node scripts/measure-ui.mjs http://localhost:3011 /` (390 px phone, 1.6 Mbps, 150 ms, 4x CPU), Dec 4 2026. Baseline is `69f384b` built and measured in the same session.
+The landing now carries "Brace landing page copy" in page order: a live line in the hero, two labelled live strips, event tables, step status, "Try it in 60 seconds", Why Solana, proof cards, "Built during the hackathon" and the notes. Same rig as above: local `next build && next start`, `node scripts/measure-ui.mjs http://localhost:3011 /` (390 px phone, 1.6 Mbps, 150 ms, 4x CPU), Dec 4 2026. Baseline is `7228b09` built and measured in the same session.
 
 | `/` | HTML gz | Server p50 | Client JS | CSS | LCP |
 |---|---|---|---|---|---|
-| Before (`69f384b`) | 52.8 KB | 28–29 ms | 168.0 KB | 34.9 KB | 948–968 ms |
+| Before (`7228b09`) | 52.8 KB | 28–29 ms | 168.0 KB | 34.9 KB | 948–968 ms |
 | After | 60.7 KB | 25 ms | 170.7 KB | 38.1 KB | 1004–1008 ms |
 
 **Reading it.**
@@ -837,11 +837,11 @@ The landing now carries "Brace landing page copy" in page order: a live line in 
 
 ## Landing: next events, inside the app, the whole venue (`/`) — brace-landing-more
 
-Three sections join the landing: **The next events, priced** (after Events), **Inside the app** (after How it works) and **The whole venue** (after Liq odds, explained). Same rig as above: local `next build && next start`, `node scripts/measure-ui.mjs <base> /` (390 px phone, 1.6 Mbps, 150 ms, 4x CPU), Dec 4 2026. Baseline is `fd31c10`, exported and built in the same session. The two servers were measured interleaved, twice each. Server p50 is the median of 15 sequential warm `curl`s per build, also interleaved.
+Three sections join the landing: **The next events, priced** (after Events), **Inside the app** (after How it works) and **The whole venue** (after Liq odds, explained). Same rig as above: local `next build && next start`, `node scripts/measure-ui.mjs <base> /` (390 px phone, 1.6 Mbps, 150 ms, 4x CPU), Dec 4 2026. Baseline is `455425e`, exported and built in the same session. The two servers were measured interleaved, twice each. Server p50 is the median of 15 sequential warm `curl`s per build, also interleaved.
 
 | `/` | HTML gz | Server p50 | Client JS | CSS | LCP |
 |---|---|---|---|---|---|
-| Before (`fd31c10`) | 60.7 KB | 20–22 ms | 170.7 KB | 38.1 KB | 1044 ms (one 1324 ms outlier) |
+| Before (`455425e`) | 60.7 KB | 20–22 ms | 170.7 KB | 38.1 KB | 1044 ms (one 1324 ms outlier) |
 | After | 66.1 KB | 21–22 ms | 170.9 KB | 38.8 KB | 1024–1044 ms |
 
 **Reading it.**
@@ -857,11 +857,11 @@ Screens: [landing-priced-desktop.jpg](screens/landing-priced-desktop.jpg), [land
 
 ## Landing: "Built on" logo row (`/` hero) — brace-built-on
 
-A "Built on" row under the hero trust line: Solana, Phoenix, World, Privy, Polymarket, Hyperliquid and Kalshi (Kalshi only while `KALSHI_PUBLIC_DISPLAY` is on), each with its official mark, linked to its site. Same rig: local `next build && next start`, `node scripts/measure-ui.mjs <base> /`, Dec 4 2026, baseline `f151d8e` built in the same session and measured interleaved, two runs each.
+A "Built on" row under the hero trust line: Solana, Phoenix, World, Privy, Polymarket, Hyperliquid and Kalshi (Kalshi only while `KALSHI_PUBLIC_DISPLAY` is on), each with its official mark, linked to its site. Same rig: local `next build && next start`, `node scripts/measure-ui.mjs <base> /`, Dec 4 2026, baseline `944d03d` built in the same session and measured interleaved, two runs each.
 
 | `/` | HTML gz | Server p50 | Client JS | CSS | LCP |
 |---|---|---|---|---|---|
-| Before (`f151d8e`) | 65.3–71.2 KB | 25–32 ms | 170.9 KB | 38.8 KB | 920–1016 ms |
+| Before (`944d03d`) | 65.3–71.2 KB | 25–32 ms | 170.9 KB | 38.8 KB | 920–1016 ms |
 | First cut, marks as inline SVG | 71.6–72.0 KB | 26–35 ms | 170.9 KB | 38.9 KB | 1028–1044 ms |
 | After, marks as files | 62.5–67.9 KB | 25–28 ms | 170.9 KB | 38.9 KB | 1008–1024 ms |
 
@@ -878,7 +878,7 @@ Screens: [landing-built-on-desktop.jpg](screens/landing-built-on-desktop.jpg), [
 **Report.** "When the page loads I see the old one; after a refresh I see the new one" (`/app`, Dec 4 2026).
 
 **What was ruled out, on the live site.**
-- **The prerendered shells are not stale.** Every page route is `◐` Partial Prerender with `initialRevalidateSeconds: false`. Each shell holds only static chrome and skeletons: every data read sits behind `requestNow()` (`connection()`) inside Suspense. A build-id watcher polled `/` and `/app` every 10 s through the `8d0d940` deploy. It got the old build (CDN age ~1,900 s) until the alias moved. From the first request after, it got the new build (`x-vercel-cache: PRERENDER`, age 0), and never the old one again.
+- **The prerendered shells are not stale.** Every page route is `◐` Partial Prerender with `initialRevalidateSeconds: false`. Each shell holds only static chrome and skeletons: every data read sits behind `requestNow()` (`connection()`) inside Suspense. A build-id watcher polled `/` and `/app` every 10 s through the `98ad8dd` deploy. It got the old build (CDN age ~1,900 s) until the alias moved. From the first request after, it got the new build (`x-vercel-cache: PRERENDER`, age 0), and never the old one again.
 - **The data is not stale on a first load.** `/markets` after 150 s with no traffic: the first load's stats were 4 s old, and two back-to-back loads matched. On a cold load of `/app`, the hero, Breaking moves, Most at risk, the ticker and the week ahead all arrive within ~630 ms of the request. Production `use cache` here is Next's in-memory handler, which treats entries past `revalidate` as missing; it does not serve stale-while-revalidate. Phoenix stats use a blocking TTL memo.
 - **No deploy pinning.** No deployment id is embedded, so Skew Protection is off. A client navigation that meets a new build id becomes a full load (Next's `fetchServerResponse`).
 
@@ -907,11 +907,11 @@ On live after the deploy (`2L5TmniRVHL9hhGDOLYoA`): in-app Back after 35 s went 
 
 **Not changed, on purpose.** `staleTimes` stays at its defaults: dynamic 0 s, static 5 min. Within one deploy the shells it keeps hold no data, and across deploys Next already reloads on the build id change. Lowering it would only add prefetches. Rendering modes and `cacheLife` profiles are also unchanged, because the measurements above show first loads are current.
 
-**Also seen while verifying (fixed separately in `8d0d940`).** After a client navigation from `/` into `/app`, the app header stayed at 0 px. Next keeps the landing mounted but hidden (React Activity, `display: none` on its root), so `body:has([data-marketing]) .app-header { display: none }` kept matching until a refresh.
+**Also seen while verifying (fixed separately in `98ad8dd`).** After a client navigation from `/` into `/app`, the app header stayed at 0 px. Next keeps the landing mounted but hidden (React Activity, `display: none` on its root), so `body:has([data-marketing]) .app-header { display: none }` kept matching until a refresh.
 
 ## Trade identity: event deck, Predictions, nav (`/trade`, `/predictions`, `/markets`, `/app`) — brace-trade-identity
 
-Same rig as above (local `next build && next start`). Before is `fd31c10`, measured first in this session. After is this branch, measured on a quiet machine. Later in the session the machine ran at a load average near 30 (other builds), and runs taken then are left out. `/predictions` is new.
+Same rig as above (local `next build && next start`). Before is `455425e`, measured first in this session. After is this branch, measured on a quiet machine. Later in the session the machine ran at a load average near 30 (other builds), and runs taken then are left out. `/predictions` is new.
 
 **Routes** (`node scripts/measure-ui.mjs`, phone rig, LCP median of three cold loads)
 
@@ -940,7 +940,7 @@ Same rig as above (local `next build && next start`). Before is `fd31c10`, measu
 
 ## Portfolio: live position cards, withdraw, header account (`/portfolio`, `/app`, `/trade/SOL`) — brace-portfolio-fix
 
-Same rig (local `next build && next start`, phone profile, LCP median of three cold loads). These are signed-in pages, so this branch adds `BOOK=<address>` to `scripts/measure-ui.mjs`; both columns are measured as the public wallet `J7cQ…NbrH`. Before is `d64d3e3` (main), after is this branch, measured back to back.
+Same rig (local `next build && next start`, phone profile, LCP median of three cold loads). These are signed-in pages, so this branch adds `BOOK=<address>` to `scripts/measure-ui.mjs`; both columns are measured as the public wallet `J7cQ…NbrH`. Before is `35792d4` (main), after is this branch, measured back to back.
 
 | Route | HTML gz | Server p50 | Client JS | CSS | LCP |
 |---|---|---|---|---|---|
@@ -957,17 +957,17 @@ Same rig (local `next build && next start`, phone profile, LCP median of three c
 - **The terminal is unchanged.** It gained a Withdraw button that is always shown and the signer gate.
 - **LCP moved within the rig's run-to-run spread.** The cards paint from the server's seed in the first flush; the browser's own read replaces it without a layout shift.
 - **Phoenix reads.** The server still reads the account once per 15 s per wallet, through the shared cache. The browser reads it again from the trader's own IP: once on load and then on WebSocket nudges. That keeps the figures live, and keeps a rate-limited server from rendering an empty account. On a 429, or a 200 `{"error":"rate_limited"}`, the reader backs off from 2 s up to the 20 s poll, and honours `Retry-After` up to 60 s. Meanwhile the page keeps the last good copy and says Phoenix is throttling.
-- **The `/trade/SOL` "before" server p50 on the older main (`67f95de`) measured 9.5 s.** That was a cold Phoenix markets read on the first fetch, not a regression. A rerun on `d64d3e3` gives 16 ms.
+- **The `/trade/SOL` "before" server p50 on the older main (`9a27ee8`) measured 9.5 s.** That was a cold Phoenix markets read on the first fetch, not a regression. A rerun on `35792d4` gives 16 ms.
 
 ## Landing: live week, event types, data source marks, one headline (`/`) — brace-landing-polish
 
 Events is now a live week (seven New York days, then the next events with countdown, impact, ET and local time and the perps each moves) above seven event-type cards. Data sources carries every publisher's official mark. One headline (`app/_lib/headline.ts`) feeds the h1, title, descriptions, OG card and footer. The hero trust row is gone.
 
-Rig: local `next build && next start`, `node scripts/measure-ui.mjs <base> /` (390 px phone, 1.6 Mbps, 150 ms, 4x CPU), Dec 4 2026. Baseline is `ce10464`, exported and built in the same session. Both servers were measured interleaved, three runs each, on the final build.
+Rig: local `next build && next start`, `node scripts/measure-ui.mjs <base> /` (390 px phone, 1.6 Mbps, 150 ms, 4x CPU), Dec 4 2026. Baseline is `6508a4d`, exported and built in the same session. Both servers were measured interleaved, three runs each, on the final build.
 
 | `/` | HTML gz | Server p50 | Client JS | CSS | LCP |
 |---|---|---|---|---|---|
-| Before (`ce10464`) | 67.4–69.2 KB | 27–41 ms | 173.2 KB | 46.8 KB | 1016–1032 ms |
+| Before (`6508a4d`) | 67.4–69.2 KB | 27–41 ms | 173.2 KB | 46.8 KB | 1016–1032 ms |
 | First cut | 75.1 KB | 24–36 ms | 173.4 KB | 48.0 KB | 1044–1064 ms |
 | After | 73.8–74.0 KB | 25–40 ms | 173.4 KB | 48.1 KB | 1052–1068 ms |
 
@@ -987,7 +987,7 @@ Screens: [landing-events-desktop.jpg](screens/landing-events-desktop.jpg), [land
 
 ## Brand: Brace Markets mark, icons and social cards — brace-markets-brand
 
-Before is the live site at `303df50` (Dec 5 2026). After is this change: local measurements, confirmed byte-for-byte on https://brace-beta.vercel.app once `97e113f` deployed.
+Before is the live site at `e0d0458` (Dec 5 2026). After is this change: local measurements, confirmed byte-for-byte on https://brace-beta.vercel.app once `39cdc66` deployed.
 
 | What | Before | After | Change |
 |---|---|---|---|
@@ -1010,7 +1010,7 @@ Before is the live site at `303df50` (Dec 5 2026). After is this change: local m
 
 The Neutralize ticket was rebuilt as one decision: the risk, the method (with a Recommended pick and its reason), before and after, a timeline, Advanced closed, and one pinned action bar. In the terminal it opens as a centred modal on desktop and a bottom sheet on phones, laid out by container queries. Separately, coloured edge stripes were removed from cards everywhere (position cards, the deck's picked event, the home and landing week cells, the OG card).
 
-Rig: local `next build`, Dec 5 2026. The baseline is `303df50`, built in the same worktree. `pnpm bench` runs on the e2e seed: the cross SOL long, the Fed release and a 40-level live SOL book.
+Rig: local `next build`, Dec 5 2026. The baseline is `e0d0458`, built in the same worktree. `pnpm bench` runs on the e2e seed: the cross SOL long, the Fed release and a 40-level live SOL book.
 
 **CPU per control change** (`app/_components/trade/neutralize.bench.ts`, p50):
 
@@ -1029,7 +1029,7 @@ Rig: local `next build`, Dec 5 2026. The baseline is `303df50`, built in the sam
 
 | Neutralize client chunks | raw | gz |
 |---|---|---|
-| Before (`303df50`) | 40.9 KB | 14.7 KB |
+| Before (`e0d0458`) | 40.9 KB | 14.7 KB |
 | After | 54.7 KB | 18.5 KB |
 
 | Neutralize CSS (source, gz) | Before | After |
@@ -1069,7 +1069,7 @@ Edge stripes: [edges-portfolio-card.jpg](screens/edges-portfolio-card.jpg), [edg
 - The references and roadmap are static server markup: no client JS and no new requests.
 - Six warm `GET /` on the local production build: 30–47 ms (median 35 ms).
 
-**Bytes.** Before is the live site at `a547a00`; after is the local production build of this branch. Both were measured on December 5, 2026.
+**Bytes.** Before is the live site at `2cd1c43`; after is the local production build of this branch. Both were measured on December 5, 2026.
 
 | | Before | After |
 |---|---|---|
@@ -1117,7 +1117,7 @@ Screens: [landing-problem-desktop.jpg](screens/landing-problem-desktop.jpg), [la
 - The one-line read is `meaning()` in `app/_lib/eventinsight.ts`: deterministic, no model call.
 - Every event surface has an Ask Brace AI slot (`app/_lib/ai.ts`). It stays off until the assistant ships.
 
-Rig: local `next build`, Dec 5 2026. The baseline is `1d20f1a`, built and measured in the same worktree in the same session. Route numbers come from `scripts/measure-ui.mjs`: a 390 px phone at about 1.6 Mbps, 150 ms latency and a 4x CPU throttle. LCP is the median of five cold loads.
+Rig: local `next build`, Dec 5 2026. The baseline is `3b30f5f`, built and measured in the same worktree in the same session. Route numbers come from `scripts/measure-ui.mjs`: a 390 px phone at about 1.6 Mbps, 150 ms latency and a 4x CPU throttle. LCP is the median of five cold loads.
 
 **Route budget.**
 
@@ -1181,7 +1181,7 @@ Screens: [events-desktop.jpg](screens/events-desktop.jpg), [events-phone.jpg](sc
 - Picking a day filters the list to that day with `?day=`. That is a server render through a `Link` with `prefetch={false}`, so it ships no new client code. The 14 day links never prefetch.
 - On phones the strip is a seven-column heat calendar, with no sideways scroll.
 
-Rig: local `next build`, Dec 5 2026, the same rig as the section above. The baseline is `57f7a17`, built and measured in the same worktree in the same session. LCP is from `scripts/measure-ui.mjs`: the median of three cold loads on a throttled 390 px phone.
+Rig: local `next build`, Dec 5 2026, the same rig as the section above. The baseline is `5b58e01`, built and measured in the same worktree in the same session. LCP is from `scripts/measure-ui.mjs`: the median of three cold loads on a throttled 390 px phone.
 
 | Route | HTML gz | Server p50 | Client JS | CSS | LCP |
 |---|---|---|---|---|---|
@@ -1222,11 +1222,11 @@ The hero's market block was four tall cards and a fifth summary card in one row,
 
 Cold is the odds engine itself (about 25 ms per uncached market), and it is the same work before and after: the ladder is a byproduct of the call the 20x read made. Warm, the single pass is faster.
 
-**Route** (`node scripts/measure-ui.mjs`, phone rig, local `next build && next start`, base `57f7a17` built and measured in the same session)
+**Route** (`node scripts/measure-ui.mjs`, phone rig, local `next build && next start`, base `5b58e01` built and measured in the same session)
 
 | `/app` | HTML gz | Client JS | CSS | LCP |
 |---|---|---|---|---|
-| Before (`57f7a17`) | 40.6 KB | 187.2 KB | 41.3 KB | 1040 ms |
+| Before (`5b58e01`) | 40.6 KB | 187.2 KB | 41.3 KB | 1040 ms |
 | After | 44.5 KB | 187.1 KB | 42.3 KB | 1004–1036 ms |
 
 **Reading it.**
@@ -1238,7 +1238,7 @@ Cold is the odds engine itself (about 25 ms per uncached market), and it is the 
 
 Every label that names a source, venue or data provider now shows its official mark: the Predictions venue chips, crowd lines and "Open on …" links, event rows and source buttons, the event page's crowd and outcome tags, the trade header and event deck, the Kalshi board, the app's crowd ticker and status bar, and the landing's crowd strip and figure citations. It is one server component, `SourceBadge` (app/_components/SourceBadge.tsx), plus one resolver, `brandFor` (app/_lib/brands.ts). The resolver maps a registry key, a crowd source id or the name as the data spells it ("Federal Reserve G.17", "Phoenix market (SPCX)", "DefiLlama unlocks") to a brand. Five marks are new: Jupiter, US Treasury, EIA, Swiss National Bank and Bank of Canada. Decorative dots before labels are gone: the venue dots, the band-chip dots, the landing step and hero pill dots, and the Neutralize status dots other than "live". Live indicators stay.
 
-Same rig as above: local `next build && next start` on Dec 5 2026, baseline `57f7a17` built in the same session. `node scripts/measure-ui.mjs` is the phone profile. Mark counts and CLS come from a Playwright pass at 1440 and 390 that scrolls each page to the bottom.
+Same rig as above: local `next build && next start` on Dec 5 2026, baseline `5b58e01` built in the same session. `node scripts/measure-ui.mjs` is the phone profile. Mark counts and CLS come from a Playwright pass at 1440 and 390 that scrolls each page to the bottom.
 
 | Route | HTML gz before → after | Client JS | Mark files (req, bytes) | Marks on page | LCP before → after |
 |---|---|---|---|---|---|
@@ -1273,7 +1273,7 @@ Screens (desktop and phone): [venue chips](screens/sources-predictions-venues-de
 - No page markup changed. The slot stays the "Soon" chip while the flag is off.
 
 **Method.**
-- Before is `origin/main` at `57f7a17`. After is this branch, with the flag off at build and run time (the production configuration) and with it on.
+- Before is `origin/main` at `5b58e01`. After is this branch, with the flag off at build and run time (the production configuration) and with it on.
 - All three are local production builds measured with `node scripts/measure-ui.mjs` on December 5, 2026.
 - The machine was shared with other builds: load average about 9 for main, 14 for off and 21 for on. LCP differences under about 80 ms, and all server timings, are noise here.
 
@@ -1296,7 +1296,7 @@ Screens (desktop and phone): [venue chips](screens/sources-predictions-venues-de
 - The panel is a lazy chunk: 6.1 KB gz JS and 2.4 KB gz CSS. It loads on first open or on `requestIdleCallback`, which is the +6 KB JS and +2.7 KB CSS in the table, and it never blocks LCP.
 - The "Sources:" line under each answer (official marks through `SourceBadge`) added 0.4 KB to that chunk (5.7 → 6.1 KB). The brand registry it uses is the chunk the pages already load for their own marks, so it costs nothing more.
 
-**Rebased on `6193d21`** (main after its source marks; the same build and measuring, at load average 26 for off and 22 for on). Main's `/events` is 167.3 KB of JS in its own section above; JS and CSS bytes are deterministic, so they compare across sessions:
+**Rebased on `6f928a7`** (main after its source marks; the same build and measuring, at load average 26 for off and 22 for on). Main's `/events` is 167.3 KB of JS in its own section above; JS and CSS bytes are deterministic, so they compare across sessions:
 
 | Route | Flag off: HTML gz / CSS / JS / LCP | Flag on |
 |---|---|---|
@@ -1376,7 +1376,7 @@ Screens:
 
 ## Predictions: the lead question, the reader panel, every question as a list (`/predictions`) — brace-predictions-page
 
-Local `next build && next start` on this laptop, measured the same session, A then B. A is `origin/main` at `3c5354f`; B is this branch rebased on it. Both were run at a load average of 6–14. The machine is shared, so other workers' builds were running.
+Local `next build && next start` on this laptop, measured the same session, A then B. A is `origin/main` at `bf1cef2`; B is this branch rebased on it. Both were run at a load average of 6–14. The machine is shared, so other workers' builds were running.
 
 **Route** (`node scripts/measure-ui.mjs`, phone rig, LCP median of three cold loads, three runs each)
 
@@ -1408,7 +1408,7 @@ Local `next build && next start` on this laptop, measured the same session, A th
 - **History reads:** each question's favourite costs one CLOB read, `use cache`'d per token for 5 minutes across visitors (`crowdHistory`). A cold list fans out at most 6 at a time and waits at most 2.5 s; what is still loading renders without a trend that once and comes from the cache next time. The lead card waits on none of it: its chart (3 tokens) and 24 h change stream separately, behind a chart-sized shimmer. That took the cold lead from 5.3 s to 2.1 s; most of what is left is the crowd board, calendar and markets reads, which were cold before this change too.
 - **Gamma fields:** reading 24 h volume, liquidity, rules and the resolution source added no new upstream calls. They come in the same event response Brace already fetched. Rules are cut to the first paragraph, at most 320 characters, before they ship.
 
-- **Moving to the shared motion primitives** (`2782e9d`, after main gained `app/motion.css`) cost client JS 169.1 → 170.1 KB (`<Ticker>` on the strip and depth figures) and CSS 45.8 → 46.9 KB including prefetch. The page's own keyframes went away. Measured on that build at a load average of 20–25: HTML 53.8 KB, LCP 1024–1044 ms, and on a cold start the lead at 3.8 s and the list at 5.6 s. Those are not comparable with the A/B above (load 6–14) and are recorded only as what this machine showed.
+- **Moving to the shared motion primitives** (`7873288`, after main gained `app/motion.css`) cost client JS 169.1 → 170.1 KB (`<Ticker>` on the strip and depth figures) and CSS 45.8 → 46.9 KB including prefetch. The page's own keyframes went away. Measured on that build at a load average of 20–25: HTML 53.8 KB, LCP 1024–1044 ms, and on a cold start the lead at 3.8 s and the list at 5.6 s. Those are not comparable with the A/B above (load 6–14) and are recorded only as what this machine showed.
 
 Screens: [predictions-desktop.jpg](screens/predictions-desktop.jpg), [predictions-phone.jpg](screens/predictions-phone.jpg).
 
@@ -1425,7 +1425,7 @@ The deck above the Phoenix market was redesigned (see [DESIGN-FRAMER.md](DESIGN-
 Picking an event swaps the cards in place.
 
 **How it was measured.** A/B in one session on one machine (load average 8–20 from other sessions):
-- **A:** `main` at `ebf3bf6`.
+- **A:** `main` at `bdde4d9`.
 - **B:** this branch.
 - Both were run as `pnpm build && pnpm start`.
 - `scripts/measure-deck.mjs` is new. It times a click on a "Next 14 days" row to the next frame, as the median and p90 of 15 picks, at 1600 × 1000 with reduced motion. It also counts the deck's DOM nodes.
@@ -1540,7 +1540,7 @@ Each LCP cell is the median of three cold loads; the two figures are the two rou
 ### After load (`scripts/measure-motion.mjs`, desktop 1440 and a 4x-throttled phone)
 
 Run on each build at the time:
-- **Before:** baseline `6193d21`.
+- **Before:** baseline `6f928a7`.
 - **After:** the motion build. Its "running animations" column counts time-based / scroll-linked separately; the baseline column was one total.
 
 | Route | Profile | CLS before → after | INP before → after | Long frames in scroll | Running animations before → after |
@@ -1621,7 +1621,7 @@ What sets the server time:
 
 ### Routes (`scripts/measure-ui.mjs`, phone profile, same session, no World key)
 
-A is `9b44533` (before World), B is `c19fca4` (World UI as first shipped), C is this change (World stylesheet removed). Each row is the median of three loads; two runs per build. The load average was 4–6 throughout.
+A is `deb9b1e` (before World), B is `67e3820` (World UI as first shipped), C is this change (World stylesheet removed). Each row is the median of three loads; two runs per build. The load average was 4–6 throughout.
 
 | Route | | HTML gz | Server p50 | Client JS | CSS | Stylesheets | LCP (two runs) |
 |---|---|---|---|---|---|---|---|
@@ -1679,7 +1679,7 @@ Not 10×: nothing in this lane had a 10× to win. The page cost was the extra st
 
 ### Homepage: six sections, the rest on `/how-it-works`, `/proof`, `/about`
 
-Before is the homepage at `d2ac541^`, with its header and stylesheet, built and served on the same machine in the same session as after (`806996e`). Both were measured on `next start`, warm, with Chrome on localhost, three loads per row. The curl figures are medians of five requests.
+Before is the homepage at `c46c638^`, with its header and stylesheet, built and served on the same machine in the same session as after (`cfe7ab1`). Both were measured on `next start`, warm, with Chrome on localhost, three loads per row. The curl figures are medians of five requests.
 
 | `/` | Before | After | |
 |---|---|---|---|
@@ -1745,9 +1745,9 @@ Live vol stays off the request path:
 
 ## The one-page landing restored — brace-landing-restore
 
-The captain preferred the landing as it was before the split (`d2ac541`), so the homepage again renders every section (plus Fix my odds, alerts and Brace AI under Inside the app, and the backtest leading the proof grid). Before is `d6841ce` (the six-section homepage), after is this branch. Both were built and served with `next start` on the same machine within minutes of each other, warm, with Chrome on localhost. LCP is the median of three loads, and the curl figures are the median of five.
+The captain preferred the landing as it was before the split (`c46c638`), so the homepage again renders every section (plus Fix my odds, alerts and Brace AI under Inside the app, and the backtest leading the proof grid). Before is `dea4382` (the six-section homepage), after is this branch. Both were built and served with `next start` on the same machine within minutes of each other, warm, with Chrome on localhost. LCP is the median of three loads, and the curl figures are the median of five.
 
-| `/` | Six sections (`d6841ce`) | Restored | |
+| `/` | Six sections (`dea4382`) | Restored | |
 |---|---|---|---|
 | HTML, raw | 207,077 B | 593,349 B | 2.9× larger, back to the pre-split 582 KB |
 | HTML, gzip | 36.2 KB | 85.4 KB | |
@@ -1788,7 +1788,7 @@ Jupiter's event is 57% smaller than Gamma's for the same book, and when Jupiter 
 
 ### Routes (`scripts/measure-ui.mjs`, phone profile, same session, `BRACE_DEV_COUNTRY=IN`, World key set)
 
-A is `3a37bf5` (before this work). B is `5ebc381`: rounds cards on the landing, trade, event and Predictions pages, with the ticket bundled into the card. C is this change: the ticket (quote, order and wallet code) moved to `WorldRoundTicket.tsx` and loaded with `next/dynamic` on the first pick, preloaded when the pointer reaches Up or Down. Each cell is two runs; the load average was 2.3–4.7.
+A is `7e07e04` (before this work). B is `46c8c9d`: rounds cards on the landing, trade, event and Predictions pages, with the ticket bundled into the card. C is this change: the ticket (quote, order and wallet code) moved to `WorldRoundTicket.tsx` and loaded with `next/dynamic` on the first pick, preloaded when the pointer reaches Up or Down. Each cell is two runs; the load average was 2.3–4.7.
 
 | Route | | HTML gz | Server p50 | Client JS | CSS | LCP (two runs) |
 |---|---|---|---|---|---|---|
@@ -1850,7 +1850,7 @@ Full document stream, local `next start`, warm, then after a 70 s lull (every ca
 
 Locally, after the change, CLS is 0.000–0.003 on `/app`, `/trade/SOL`, `/predictions` and `/e/fed-…`, on desktop and phone. Data no longer lands seconds after the shell.
 
-After, live deploy, Dec 8 06:36 UTC (`52cd40f`), same script and settings:
+After, live deploy, Dec 8 06:36 UTC (`c8540c1`), same script and settings:
 
 | Route | Device | TTFB | LCP | CLS | Load (before → after) |
 |---|---|---|---|---|---|
@@ -1874,7 +1874,7 @@ Layout, live, every route at 1440, 1024 and 390 (`node scripts/audit-10x.mjs`): 
 
 ## Design review (app/, Dec 8 2026) — brace-design-review
 
-**How measured.** `node scripts/measure-10x.mjs`: 3 runs per route, medians; desktop 1440 unthrottled, and a phone at about 1.6 Mbps with a 4× CPU throttle. Both builds ran under `next start` on the same laptop within half an hour of each other. Before is `cd5c290`, the last commit ahead of this pass; after is the design-review head. LCP and CLS are local, so read them against each other, not against the live tables above.
+**How measured.** `node scripts/measure-10x.mjs`: 3 runs per route, medians; desktop 1440 unthrottled, and a phone at about 1.6 Mbps with a 4× CPU throttle. Both builds ran under `next start` on the same laptop within half an hour of each other. Before is `64957d4`, the last commit ahead of this pass; after is the design-review head. LCP and CLS are local, so read them against each other, not against the live tables above.
 
 | Route | Device | LCP before → after | CLS before → after | JS before → after |
 |---|---|---|---|---|

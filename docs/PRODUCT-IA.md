@@ -1,9 +1,9 @@
 # Product structure: how Brace presents the platform
 
-This is the information architecture of the app: what the sections are, what each page leads with, and why. It replaces the eight-section structure of the Framer redesign (`b047be8`). The visual language is unchanged: tokens, type, cards, pills and motion are still the ones in [DESIGN-FRAMER.md](DESIGN-FRAMER.md).
+This is the information architecture of the app: what the sections are, what each page leads with, and why. It replaces the eight-section structure of the Framer redesign (`abc8afb`). The visual language is unchanged: tokens, type, cards, pills and motion are still the ones in [DESIGN-FRAMER.md](DESIGN-FRAMER.md).
 
 - **Reference captures:** [product-ref/](product-ref/README.md) has 23 screenshots of 8 platforms, taken Dec 4 2026, with notes per platform.
-- **Screens:** [screens/](screens/) has the new pages at desktop and phone. [screens/before/](screens/before/) has the same pages from `b047be8`. Files named `*-mine-*` show a real Phoenix wallet saved as the book.
+- **Screens:** [screens/](screens/) has the new pages at desktop and phone. [screens/before/](screens/before/) has the same pages from `abc8afb`. Files named `*-mine-*` show a real Phoenix wallet saved as the book.
 - **Performance:** [PERF.md](PERF.md#product-structure-app-five-sections-and-the-today-command-center--brace-product) has route budgets before and after.
 
 ## 0. Now: a trading platform (Dec 4 2026, `brace-shell`)

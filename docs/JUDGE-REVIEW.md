@@ -6,7 +6,7 @@ skimming the README, or an AI agent given the repo URL and told to score it.
 It scores the repo before this pass, lists every gap found, and records how
 each gap was closed.
 
-- **Before:** `builderbroxd/brace-market` at `33d0b70` (Dec 8 2026, 08:11 UTC).
+- **Before:** `builderbroxd/brace-market` at `00b37b8` (Dec 8 2026, 08:11 UTC).
 - **After:** this pass (README rewrite, on-chain ledger, agent surface,
   diagrams, references, doc fixes).
 
@@ -74,7 +74,7 @@ memo commitment still pending, and no demo video.
 | G4 | Solana integrations not named concretely | High | Per-integration table: Phoenix (program `EtrnLz…Wih`, REST, Global Trader Index, delegated orders), World (REST, price websocket, Lander, CASH), Jupiter Prediction Markets, Solana memo, Blinks, Privy | Closed |
 | G5 | No on-chain proof in the repo | High | [ONCHAIN.md](ONCHAIN.md): 21 devnet signatures read back from RPC, with what each proves, and the honest mainnet status | Closed |
 | G6 | `docs/TIMEOUT.md` said the devnet run was waiting for SOL; it ran on Dec 4 | Medium | Status corrected, with links to the signatures | Closed |
-| G7 | A local machine path with a personal handle in `docs/TIMEOUT.md` | High (publication rule) | Replaced with a placeholder path outside the repo (`89d3f2c`) | Closed |
+| G7 | A local machine path with a personal handle in `docs/TIMEOUT.md` | High (publication rule) | Replaced with a placeholder path outside the repo (`c12be97`) | Closed |
 | G8 | Kalshi still named as a hedge venue or data source in `WORLD.md`, `TRADE.md`, `RECEIPTS.md` and `JUDGING-WEEK.md` after it was dropped | Medium | Each line corrected to what the code does now (Kalshi off unless `KALSHI_PUBLIC_DISPLAY=1`) | Closed |
 | G9 | Testing evidence scattered | Medium | README "Testing proof": vitest 884 passed / 11 skipped in 102 files, Playwright 140 runs (70 tests × desktop and mobile), Rust fmt, clippy, 15 unit and property tests and 6 fork tests, CI link, perf numbers from PERF.md | Closed |
 | G10 | Modeled vs live not separated in one place | Medium | README "What is live, what is modeled" table and the liq-odds Mermaid diagram | Closed |
